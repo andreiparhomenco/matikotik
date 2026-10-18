@@ -1,0 +1,61 @@
+{
+  "name": "matikotik",
+  "productName": "Матикотик",
+  "version": "1.0.0",
+  "description": "Матикотик — математическая аркада для детей 6–7 лет",
+  "author": "Варя и семья",
+  "private": true,
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "app": "node tools/run-app.cjs",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "icon": "node tools/electron-run.cjs tools/make-icon.cjs",
+    "tts": "node --no-warnings tools/make-tts.mjs",
+    "shots": "vite build && node tools/electron-run.cjs tools/screenshot.cjs shots",
+    "dist": "npm run build && electron-builder --win nsis portable",
+    "playtest": "vite build && node tools/electron-run.cjs tools/playtest.cjs shots"
+  },
+  "build": {
+    "appId": "ru.family.matikotik",
+    "productName": "Матикотик",
+    "copyright": "Варя и семья",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Матикотик",
+      "artifactName": "Matikotik-Setup-${version}.${ext}",
+      "language": "1049"
+    },
+    "portable": {
+      "artifactName": "Matikotik-Portable-${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "@fontsource/nunito": "^5.3.0",
+    "@types/node": "^26.6.5",
+    "electron": "^44.9.0",
+    "electron-builder": "^26.15.3",
+    "phaser": "^4.2.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.4",
+    "vitest": "^5.0.5"
+  }
+}
